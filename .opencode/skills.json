@@ -1,0 +1,24 @@
+{
+  "skills": {
+    "qsub": {
+      "description": "Word-level timestamped subtitle generation from audio using whisper-timestamped",
+      "tools": ["python", "ffmpeg"],
+      "setup": "conda activate subtitle",
+      "commands": {
+        "run": "python main.py <audio> -m <model> -f <format>",
+        "test": "pytest test_e2e.py -v"
+      },
+      "conventions": {
+        "python_version": "3.11",
+        "word_timestamps": "default in whisper-timestamped, do not pass word_timestamps=True",
+        "numpy": "must be <2 for torch compat"
+      },
+      "files": {
+        "main.py": "CLI entry point, subtitle formatters and writers",
+        "record_and_transcribe.py": "macOS mic recording + transcription",
+        "test_e2e.py": "8 unit + mocked e2e tests",
+        "requirements.txt": "Python dependencies"
+      }
+    }
+  }
+}
